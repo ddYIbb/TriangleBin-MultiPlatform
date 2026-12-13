@@ -33,7 +33,7 @@ Latest release: [**v1.1.0**](https://github.com/ddYIbb/TriangleBin-MultiPlatform
 | macOS Metal | [TriangleBin-macOS-Metal-v1.1.0.zip](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-macOS-Metal-v1.1.0.zip) | Universal (Intel / Apple Silicon) |
 | Android OpenGL ES | [TriangleBin-Android-OpenGLES-v1.1.0.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Android-OpenGLES-v1.1.0.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
 | Android Vulkan | [TriangleBin-Android-Vulkan-v1.1.0.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Android-Vulkan-v1.1.0.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
-| HarmonyOS unified | [TriangleBin-HarmonyOS-Unified-20261120.hap](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-HarmonyOS-Unified-20261120.hap) | arm64-v8a / x86_64 |
+| HarmonyOS unified | Prebuilt HAP removed from the Release; build and sign it yourself from the source package (see [release notes](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.0)) | arm64-v8a / x86_64 |
 
 > The HarmonyOS package declares <code>phone</code>, <code>tablet</code>, <code>2in1</code>, <code>wearable</code>, <code>car</code> and <code>tv</code> in <code>module.json</code>; one HAP contains both <code>arm64-v8a</code> and <code>x86_64</code>.
 
