@@ -114,19 +114,30 @@ std::vector<AdapterInfo> enumerateAdapters() {
 
     for (UINT i = 0; ; ++i) {
         ComPtr<IDXGIAdapter1> adapter1;
-        HRESULT hr = factory4
-            ? factory4->EnumAdapters1(i, &adapter1)
-            : factory1->EnumAdapters(i, (IDXGIAdapter**)adapter1.GetAddressOf());
+        ComPtr<IDXGIAdapter> base;
+        HRESULT hr;
+        if (factory4) {
+            hr = factory4->EnumAdapters1(i, &adapter1);
+        } else {
+            // IDXGIFactory4 is unavailable (Windows 7). EnumAdapters fills in an
+            // IDXGIAdapter, so query up to IDXGIAdapter1 instead of casting the
+            // pointer-to-pointer, which would let the callee store an IDXGIAdapter
+            // into an IDXGIAdapter1 slot. The query is optional: when it fails the
+            // adapter stays usable through the base interface (GetDesc fallback).
+            hr = factory1->EnumAdapters(i, &base);
+            if (SUCCEEDED(hr) && base) base.As(&adapter1);
+        }
         if (hr == DXGI_ERROR_NOT_FOUND) break;
         if (FAILED(hr)) continue;
+        // Never dereference an adapter the enumeration did not fill in.
+        if (!adapter1 && !base) continue;
 
         DXGI_ADAPTER_DESC1 desc1 = {};
-        bool haveDesc = SUCCEEDED(adapter1->GetDesc1(&desc1));
+        bool haveDesc = adapter1 && SUCCEEDED(adapter1->GetDesc1(&desc1));
         if (!haveDesc) {
-            ComPtr<IDXGIAdapter> base;
-            adapter1.As(&base);
+            if (!base) adapter1.As(&base);
             DXGI_ADAPTER_DESC d0 = {};
-            if (SUCCEEDED(base->GetDesc(&d0))) {
+            if (base && SUCCEEDED(base->GetDesc(&d0))) {
                 for (int k = 0; k < 128; ++k) desc1.Description[k] = d0.Description[k];
                 desc1.DedicatedVideoMemory = d0.DedicatedVideoMemory;
                 haveDesc = true;
@@ -134,6 +145,11 @@ std::vector<AdapterInfo> enumerateAdapters() {
         }
         if (haveDesc && (desc1.Flags & DXGI_ADAPTER_FLAG_SOFTWARE)) continue;
         if (!haveDesc) continue;
+
+        // The probes below only need the adapter through its base interface. On the
+        // Windows 7 path the IDXGIAdapter1 query above may have failed, in which case
+        // only the IDXGIAdapter returned by EnumAdapters is available.
+        IDXGIAdapter* adapter = adapter1 ? adapter1.Get() : base.Get();
 
         AdapterInfo info;
         info.index = (int)i;
@@ -153,7 +169,7 @@ std::vector<AdapterInfo> enumerateAdapters() {
                             &info.name[0], req, nullptr, nullptr);
 
         LARGE_INTEGER umd = {};
-        if (SUCCEEDED(adapter1->CheckInterfaceSupport(__uuidof(IDXGIDevice), &umd))) {
+        if (SUCCEEDED(adapter->CheckInterfaceSupport(__uuidof(IDXGIDevice), &umd))) {
             formatDriverVersion((ULONGLONG)umd.QuadPart, info.driverVersion);
         } else {
             info.driverVersion = "unknown";
@@ -184,7 +200,7 @@ std::vector<AdapterInfo> enumerateAdapters() {
 
         ComPtr<ID3D12Device> dev12;
         if (isD3D12RuntimeAvailable() &&
-            SUCCEEDED(D3D12CreateDevice(adapter1.Get(), D3D_FEATURE_LEVEL_11_0,
+            SUCCEEDED(D3D12CreateDevice(adapter, D3D_FEATURE_LEVEL_11_0,
                                         IID_PPV_ARGS(&dev12)))) {
             D3D12_FEATURE_DATA_FEATURE_LEVELS fld = {};
             fld.NumFeatureLevels = numLevels;
@@ -199,9 +215,25 @@ std::vector<AdapterInfo> enumerateAdapters() {
         } else {
             ComPtr<ID3D11Device> dev11;
             D3D_FEATURE_LEVEL fl = (D3D_FEATURE_LEVEL)0;
-            if (SUCCEEDED(D3D11CreateDevice(adapter1.Get(), D3D_DRIVER_TYPE_UNKNOWN, nullptr,
-                                            D3D11_CREATE_DEVICE_BGRA_SUPPORT, kLevels, numLevels,
-                                            D3D11_SDK_VERSION, &dev11, &fl, nullptr))) {
+            HRESULT hr11 = D3D11CreateDevice(adapter, D3D_DRIVER_TYPE_UNKNOWN, nullptr,
+                                             D3D11_CREATE_DEVICE_BGRA_SUPPORT, kLevels, numLevels,
+                                             D3D11_SDK_VERSION, &dev11, &fl, nullptr);
+            if (hr11 == E_INVALIDARG) {
+                // Windows 7's D3D11 runtime does not know the feature levels
+                // above 11_0 and rejects the whole list with E_INVALIDARG (this
+                // is what left the F2 window's feature level blank there).
+                // Retry with the legacy-compatible list, mirroring the D3D11
+                // renderer; on Windows 8 and newer the first call already
+                // succeeds, so this branch never runs and behaviour there is
+                // unchanged.
+                static const D3D_FEATURE_LEVEL legacyLevels[] = {
+                    D3D_FEATURE_LEVEL_11_0
+                };
+                hr11 = D3D11CreateDevice(adapter, D3D_DRIVER_TYPE_UNKNOWN, nullptr,
+                                         D3D11_CREATE_DEVICE_BGRA_SUPPORT, legacyLevels, 1,
+                                         D3D11_SDK_VERSION, &dev11, &fl, nullptr);
+            }
+            if (SUCCEEDED(hr11)) {
                 info.maxFeatureLevel = fl;
             }
         }

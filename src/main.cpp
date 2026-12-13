@@ -396,9 +396,11 @@ int main(int argc, char** argv) {
     SetupClassicStyle();
     ImGuiIO& io = ImGui::GetIO();
     io.IniFilename = "imgui.ini";
-    // The original binary renders the Controls window at a slightly larger
-    // scale than imgui's default 13px font (its window is 802x291 and the
-    // content fills it). Scale the UI to match the original's proportions.
+    // The original binary calls SetWindowFontScale(3) on the Controls window,
+    // which means 13px * 3 = 39px text there. Here the global scale is 1.5 and
+    // the Controls window adds its own 2.0 factor (see Begin("Controls")
+    // below), so the Controls text lands on 13 * 1.5 * 2.0 = 39px, the same
+    // size as the original. Every other window keeps the plain 1.5x (19.5px).
     io.FontGlobalScale = 1.5f;
 
     if (!ImGui_ImplSDL2_InitForD3D(window)) {
@@ -543,6 +545,9 @@ int main(int argc, char** argv) {
             ImGui::NewFrame();
 
             ImGui::Begin("Controls");
+            // Window-only factor: 19.5px (13 * 1.5 global) * 2.0 = 39px, matching
+            // the original's SetWindowFontScale(3) on this window.
+            ImGui::SetWindowFontScale(2.0f);
 
             // Runtime-detected values, labelled with the DX read source (mirroring
             // the original's glGetString(...) titles).

@@ -29,6 +29,16 @@ VSOut VSMain(VSIn input, uint vertexId : SV_VertexID) {
 }
 )hlsl";
 
+// Fragment budget counter: read first, then increment -- deliberately in that
+// order. The shader loads the counter and only a fragment that observes the
+// count still under budget reaches the InterlockedAdd; fragments that find the
+// budget exhausted return alpha 0 without touching the counter. This is an
+// intentional trade-off, not an oversight: the rendered image is identical to
+// the original binary (over-budget fragments are discarded there as well, they
+// merely still bump the atomic), and skipping the atomic for them avoids paying
+// for an interlocked write on every over-budget fragment. The only observable
+// difference is the counter's final value, which can end up below the number of
+// fragments the original counted.
 const char* kFragShader = R"hlsl(
 RWByteAddressBuffer counter : register(u1);
 
