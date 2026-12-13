@@ -396,8 +396,6 @@ int main(int argc, char** argv) {
     SetupClassicStyle();
     ImGuiIO& io = ImGui::GetIO();
     io.IniFilename = "imgui.ini";
-    // Global scale only: 13px * 1.5 = 19.5px, the Controls window included.
-    io.FontGlobalScale = 1.5f;
 
     if (!ImGui_ImplSDL2_InitForD3D(window)) {
         showFatalError("Could not initialize ImGui (SDL2).");
@@ -541,6 +539,8 @@ int main(int argc, char** argv) {
             ImGui::NewFrame();
 
             ImGui::Begin("Controls");
+            // Window-level 1.5x scale, like the original: 13px * 1.5 = 19.5px.
+            ImGui::SetWindowFontScale(1.5f);
 
             // Runtime-detected values, labelled with the DX read source (mirroring
             // the original's glGetString(...) titles).
@@ -587,6 +587,8 @@ int main(int argc, char** argv) {
                 const RendererInfo& cur = renderer->info();
                 ImGui::SetNextWindowSize(ImVec2(620, 240), ImGuiCond_FirstUseEver);
                 ImGui::Begin("Select GPU", &show_gpu_window);
+                // The GPU picker keeps the same window-level 1.5x scale.
+                ImGui::SetWindowFontScale(1.5f);
                 ImGui::Text("Current: \"%s\"  (%s)",
                             cur.adapterName.c_str(), cur.apiName.c_str());
                 ImGui::TextDisabled("F2 to reopen this window.");
