@@ -24,20 +24,22 @@ It draws a stack of overlapping triangles and counts how many fragments the GPU 
 
 ## Download
 
-Latest release: [**v1.1.0**](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.0)
+Latest release: [**v1.1.1220**](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.1220)
 
 | Platform | Release file | Architecture |
 |---|---|---|
-| Windows DirectX | [TriangleBin-Windows-DirectX-v1.1.0.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Windows-DirectX-v1.1.0.exe) | x86 / x64 / ARM64 |
-| Windows Vulkan | [TriangleBin-Windows-Vulkan-v1.1.0.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Windows-Vulkan-v1.1.0.exe) | x86 / x64 / ARM64 |
-| macOS Metal | [TriangleBin-macOS-Metal-v1.1.0.zip](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-macOS-Metal-v1.1.0.zip) | Universal (Intel / Apple Silicon) |
-| Android OpenGL ES | [TriangleBin-Android-OpenGLES-v1.1.0.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Android-OpenGLES-v1.1.0.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
-| Android Vulkan | [TriangleBin-Android-Vulkan-v1.1.0.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Android-Vulkan-v1.1.0.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
-| HarmonyOS unified | Prebuilt HAP removed from the Release; build and sign it yourself from the source package (see [release notes](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.0)) | arm64-v8a / x86_64 |
+| Windows DirectX | [TriangleBin-Windows-DirectX-v1.1.1220.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Windows-DirectX-v1.1.1220.exe) | x86 / x64 / ARM64 |
+| Windows Vulkan | [TriangleBin-Windows-Vulkan-v1.1.1220.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Windows-Vulkan-v1.1.1220.exe) | x86 / x64 / ARM64 |
+| macOS Metal | [TriangleBin-macOS-Metal-v1.1.1220.zip](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-macOS-Metal-v1.1.1220.zip) | Universal (Intel / Apple Silicon) |
+| Android OpenGL ES | [TriangleBin-Android-OpenGLES-v1.1.1220.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Android-OpenGLES-v1.1.1220.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
+| Android Vulkan | [TriangleBin-Android-Vulkan-v1.1.1220.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Android-Vulkan-v1.1.1220.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
+| HarmonyOS unified | Prebuilt HAP removed from the Release; build and sign it yourself from the source package (see [release notes](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.1220)) | arm64-v8a / x86_64 |
+
+> **Starting with v1.1.1220, the default <code>Tris</code> is 0** (the slider range is still 0–200; this avoids freezing at startup or while rendering); v1.1.0 and earlier keep the original default of 200.
 
 > The HarmonyOS package declares <code>phone</code>, <code>tablet</code>, <code>2in1</code>, <code>wearable</code>, <code>car</code> and <code>tv</code> in <code>module.json</code>; one HAP contains both <code>arm64-v8a</code> and <code>x86_64</code>.
 
-> **Not sure which one to download?** On Windows, pick the **DirectX build** — it has the best compatibility and automatically chooses between D3D12 and D3D11. Use the **Vulkan build** when you need a Vulkan comparison. SHA-256 checksums for all downloads are listed in the [release notes](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.0).
+> **Not sure which one to download?** On Windows, pick the **DirectX build** — it has the best compatibility and automatically chooses between D3D12 and D3D11. Use the **Vulkan build** when you need a Vulkan comparison. SHA-256 checksums for all downloads are listed in the [release notes](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.1220).
 
 Both Windows builds are **single-file launchers**: one <code>.exe</code> contains x86, x64 and ARM64 executables, picks the right one for your CPU at launch, and cleans up on exit. No installer, no registry writes.
 
@@ -102,7 +104,7 @@ Both Android builds are source-level rebuilds of the upstream Android app (upstr
 | APK split | One APK per ABI | One APK containing arm64-v8a / armeabi-v7a / x86 / x86_64 |
 | Per-frame cost | 3 × <code>glGetString</code> and 1 × <code>glGetIntegerv(GL_VIEWPORT)</code> per frame, repeated <code>glBufferData</code> reallocations and uniform lookups, plus up to 15 × <code>glGetError</code> even in release builds | All cached at startup, buffers allocated once, uploads only when the triangle count changes, and <code>glCheckError</code> compiles to nothing under NDEBUG |
 | Vulkan backend | None (upstream is OpenGL ES only) | New Vulkan 1.0 backend with the same Controls layout as the GLES build; recreates the swapchain after backgrounding |
-| Version | — | Aligned with the other three platforms at v1.1.0 (versionCode 2) |
+| Version | — | Aligned with the other three platforms at v1.1.1220 (versionCode 3) |
 
 Measured on a local Android 12 x86_64 emulator (10-second <code>/proc/&lt;pid&gt;/stat</code> sampling): the GLES build's main-loop CPU went from 24.6% to 21.7% and the APK from 5,369,064 to 5,353,951 bytes; the Vulkan build went from 11.5% to 11.3% (its frame cost was already about 1.8 ms). Both are vsync-capped at 60 FPS, so frame rates do not reveal the difference — the savings show up in CPU time and GL/Vulkan call counts.
 

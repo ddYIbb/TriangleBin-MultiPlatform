@@ -24,20 +24,22 @@ HarmonyOS 版用同一个安装包适配六类设备：手机 / 平板 / 2in1 �
 
 ## 下载
 
-最新版本：[**v1.1.0**](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.0)
+最新版本：[**v1.1.1220**](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.1220)
 
 | 平台 | Release 文件 | 架构 |
 |---|---|---|
-| Windows DirectX | [TriangleBin-Windows-DirectX-v1.1.0.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Windows-DirectX-v1.1.0.exe) | x86 / x64 / ARM64 |
-| Windows Vulkan | [TriangleBin-Windows-Vulkan-v1.1.0.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Windows-Vulkan-v1.1.0.exe) | x86 / x64 / ARM64 |
-| macOS Metal | [TriangleBin-macOS-Metal-v1.1.0.zip](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-macOS-Metal-v1.1.0.zip) | Universal（Intel / Apple Silicon） |
-| Android OpenGL ES | [TriangleBin-Android-OpenGLES-v1.1.0.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Android-OpenGLES-v1.1.0.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
-| Android Vulkan | [TriangleBin-Android-Vulkan-v1.1.0.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.0/TriangleBin-Android-Vulkan-v1.1.0.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
-| HarmonyOS 统一包 | 预编译 HAP 已从 Release 移除，请用源码包自行签名（见 [Release 说明](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.0)） | arm64-v8a / x86_64 |
+| Windows DirectX | [TriangleBin-Windows-DirectX-v1.1.1220.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Windows-DirectX-v1.1.1220.exe) | x86 / x64 / ARM64 |
+| Windows Vulkan | [TriangleBin-Windows-Vulkan-v1.1.1220.exe](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Windows-Vulkan-v1.1.1220.exe) | x86 / x64 / ARM64 |
+| macOS Metal | [TriangleBin-macOS-Metal-v1.1.1220.zip](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-macOS-Metal-v1.1.1220.zip) | Universal（Intel / Apple Silicon） |
+| Android OpenGL ES | [TriangleBin-Android-OpenGLES-v1.1.1220.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Android-OpenGLES-v1.1.1220.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
+| Android Vulkan | [TriangleBin-Android-Vulkan-v1.1.1220.apk](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/download/v1.1.1220/TriangleBin-Android-Vulkan-v1.1.1220.apk) | arm64-v8a / armeabi-v7a / x86 / x86_64 |
+| HarmonyOS 统一包 | 预编译 HAP 已从 Release 移除，请用源码包自行签名（见 [Release 说明](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.1220)） | arm64-v8a / x86_64 |
+
+> **v1.1.1220 起默认 <code>Tris</code> 为 0**（滑条范围仍 0–200，用于避免启动/渲染即卡死）；v1.1.0 及更早版本保留原默认值 200。
 
 > HarmonyOS 统一包在 <code>module.json</code> 中声明 <code>phone</code>、<code>tablet</code>、<code>2in1</code>、<code>wearable</code>、<code>car</code>、<code>tv</code> 六类设备；单包同时含 <code>arm64-v8a</code> 与 <code>x86_64</code>。
 
-> **不确定下载哪个？** Windows 用户直接选 **DirectX 版**即可：兼容性最好，会在 D3D12 与 D3D11 之间自动选择。需要做 Vulkan 对比测试时再使用 **Vulkan 版**。下载文件的 SHA-256 校验值见 [Release 说明](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.0)。
+> **不确定下载哪个？** Windows 用户直接选 **DirectX 版**即可：兼容性最好，会在 D3D12 与 D3D11 之间自动选择。需要做 Vulkan 对比测试时再使用 **Vulkan 版**。下载文件的 SHA-256 校验值见 [Release 说明](https://github.com/ddYIbb/TriangleBin-MultiPlatform/releases/tag/v1.1.1220)。
 
 Windows 两个版本都是**单文件启动器**：一个 <code>.exe</code> 内含 x86 / x64 / ARM64 三份程序，启动时自动识别 CPU 并运行对应版本，退出后自动清理；无需安装，不写注册表。
 
@@ -102,7 +104,7 @@ Android 两个版本都是原版 Android 应用的源码级再构建（原版只
 | APK 拆分 | 按 ABI 分包 | 单 APK 内含 arm64-v8a / armeabi-v7a / x86 / x86_64 |
 | 每帧开销 | 每帧 3 次 <code>glGetString</code>、1 次 <code>glGetIntegerv(GL_VIEWPORT)</code>、多次 <code>glBufferData</code> 重分配与 uniform 查询，release 下仍有最多 15 次 <code>glGetError</code> | 以上全部改为启动时缓存 / 一次分配 / 按需上传，<code>glCheckError</code> 在 NDEBUG 下编译为空 |
 | Vulkan 后端 | 无（原版只有 OpenGL ES） | 新增 Vulkan 1.0 后端，Controls 面板与 GLES 版同结构，切后台自动重建 swapchain |
-| 版本号 | — | 与其它三平台统一为 v1.1.0（versionCode 2） |
+| 版本号 | — | 与其它三平台统一为 v1.1.1220（versionCode 3） |
 
 实测（本地 Android 12 x86_64 模拟器，10 秒 <code>/proc/&lt;pid&gt;/stat</code> 采样）：GLES 版主循环 CPU 24.6% → 21.7%，APK 5,369,064 → 5,353,951 字节；Vulkan 版 11.5% → 11.3%（Vulkan 侧每帧本来只有约 1.8 ms）。两版都被 vsync 限制在 60 FPS，因此帧率数字看不出差别，收益体现在 CPU 占用与 GL/Vulkan 调用数上。
 
