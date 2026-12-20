@@ -427,7 +427,7 @@ int main(int argc, char** argv) {
         SDL_GetMouseState(&prevX, &prevY);
         float frag_percentage = 0;
         float frag_speed = 1;
-        int tri_count = 200;
+        int tri_count = 0;
         bool auto_increment = false;
         bool text_input_active = false;
 
